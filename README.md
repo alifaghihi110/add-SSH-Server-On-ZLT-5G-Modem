@@ -21,6 +21,31 @@ sh-4.4#/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 19
 # To start it at boot
 
 add the dropbear line to /mnt/data/usb_up.sh, which already runs every boot
+sh-4.4#
+
+```
+cat >> /mnt/data/usb_up.sh <<'EOF'
+
+# Start Dropbear SSH server
+/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 192.168.7.1:22
+
+EOF
+```
+
+sh-4.4#chmod +x /mnt/data/usb_up.sh
+
+sh-4.4#
+
+```
+mount -o remount,rw /
+printf '#!/bin/sh\nsh /mnt/data/usb_up.sh &\n' > /usr/bin/test_entry.sh
+chmod +x /usr/bin/test_entry.sh
+sync
+mount -o remount,ro /
+```
+
+
+ # or with Continue Active USB-C Project only add this :
 
 sh-4.4#
 

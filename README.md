@@ -99,6 +99,34 @@ cat /mnt/data/usb_up.log
 
 ssh -p 2222 -i $env:USERPROFILE\.ssh\id_ed25519 root@192.168.1.1
 
+# connect with PuTTY
+
+Convert the key (one time)
+
+Open PuTTYgen (it comes with PuTTY).
+Go to Conversions → Import key and pick your private key file: C:\Users\Pc1\.ssh\id_ed25519. It's the file without an extension, not the .pub one. The .ssh folder may be hidden, so you can type the path into the file box.
+Click Save private key and save it as id_ed25519.ppk. A passphrase is optional.
+
+Keep that file private, because it gives root access to the modem.
+
+Set up PuTTY
+
+Session: Host Name 192.168.7.1, Port 2222, Connection type SSH.
+Connection → Data: Auto-login username root.
+Connection → SSH → Auth → Credentials: Private key file for authentication, browse to id_ed25519.ppk.
+Go back to Session, type a name such as X21, and click Save so you don't have to repeat this.
+Click Open. The first time, PuTTY asks whether to trust the server's host key, so click Accept.
+
+If PuTTY still fails, check whether the Windows ssh command still works:
+
+```
+ssh -p 2222 -i $env:USERPROFILE\.ssh\id_ed25519 root@192.168.1.1
+```
+
+That works: the server is fine and only the PuTTY key setup needs fixing.
+That fails with "Connection refused": the boot script hasn't started Dropbear (for example after a reboot). Through adb shell, run cat /mnt/data/usb_up.log and netstat -ltn | grep 2222, and paste the output.
+
+
 
 
 

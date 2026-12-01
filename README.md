@@ -95,9 +95,36 @@ netstat -ltn | grep 2222
 cat /mnt/data/usb_up.log
 ```
 
+# Build Key  What each new machine needs
+
+You have two choices:
+
+Copy your existing private key to the other machine (id_ed25519, or the .ppk for PuTTY). Then nothing else is needed, because the router already trusts that key. The downside is that one key now lives on two machines, and if either is lost or stolen, you must replace the key on the router.
+Give each machine its own key (cleaner). On the new machine, run ssh-keygen -t ed25519 and then add its public key to the router's list. The authorized_keys file can hold many keys, one per line.
+
+For choice 2, do not use adb push again. It overwrites the file, so it would delete your first key. Instead, from the PC that already works, append the new public key line:
+
+
+```
+ssh -p 2222 -i $env:USERPROFILE\.ssh\id_ed25519 root@192.168.1.1 "echo 'ssh-ed25519 AAAA... name@other-machine' >> /mnt/data/ssh/authorized_keys && cp /mnt/data/ssh/authorized_keys /dev/dbssh/authorized_keys"
+```
+
+Replace the quoted text with the other machine's real public key line (the content of its id_ed25519.pub). It must be >> to append, never >. The cp makes it work immediately, because the boot script only copies that file into /dev/dbssh at startup.
+
+Which machines can connect
+
+Any computer on the X21's network can use 192.168.1.1, port 2222, user root, because Dropbear listens on the router's LAN address. That covers Ethernet, Wi-Fi and USB, as long as it holds a key listed in authorized_keys.
+
+
+
+
+
+
 # Then from Windows, 
 
 ssh -p 2222 -i $env:USERPROFILE\.ssh\id_ed25519 root@192.168.1.1
+
+
 
 # connect with PuTTY
 
@@ -111,7 +138,7 @@ Keep that file private, because it gives root access to the modem.
 
 Set up PuTTY
 
-Session: Host Name 192.168.7.1, Port 2222, Connection type SSH.
+Session: Host Name 192.168.1.1, Port 2222, Connection type SSH.
 Connection → Data: Auto-login username root.
 Connection → SSH → Auth → Credentials: Private key file for authentication, browse to id_ed25519.ppk.
 Go back to Session, type a name such as X21, and click Save so you don't have to repeat this.

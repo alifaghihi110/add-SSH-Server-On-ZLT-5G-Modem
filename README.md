@@ -102,3 +102,21 @@ ssh -p 2222 -i $env:USERPROFILE\.ssh\id_ed25519 root@192.168.1.1
 
 
 
+# Other Build of dropbear
+
+on Terminal
+
+adb push dropbear /mnt/data/bin/
+adb push dropbearkey /mnt/data/bin/
+adb push dbclient /mnt/data/bin/
+adb shell chmod +x /mnt/data/bin/dropbear /mnt/data/bin/dropbearkey /mnt/data/bin/dbclient
+
+on Router
+
+/mnt/data/bin/dropbear -V
+/mnt/data/bin/dropbearkey -t ed25519 -f /mnt/data/dropbear_host_key
+/mnt/data/bin/dropbear -F -E -p 192.168.1.1:2222 -r /mnt/data/dropbear_host_key
+
+
+
+

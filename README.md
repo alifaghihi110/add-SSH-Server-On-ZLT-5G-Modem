@@ -15,7 +15,7 @@ sh-4.4#chmod +x /mnt/data/bin/dropbearmulti
 
 sh-4.4#/mnt/data/bin/dropbearmulti dropbearkey -t ed25519 -f /mnt/data/dropbear_host_key
 
-sh-4.4#/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 192.168.7.1:22
+sh-4.4#/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 192.168.1.1:22
 
 
 # To start it at boot

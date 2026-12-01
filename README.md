@@ -27,7 +27,7 @@ sh-4.4#
 cat >> /mnt/data/usb_up.sh <<'EOF'
 
 # Start Dropbear SSH server
-/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 192.168.7.1:22
+/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 192.168.1.1:22
 
 EOF
 ```

@@ -124,6 +124,7 @@ Any computer on the X21's network can use 192.168.1.1, port 2222, user root, bec
 
 ssh -p 2222 -i $env:USERPROFILE\.ssh\id_ed25519 root@192.168.1.1
 
+On Windows, create a key: ssh-keygen -t ed25519.
 
 
 # connect with PuTTY

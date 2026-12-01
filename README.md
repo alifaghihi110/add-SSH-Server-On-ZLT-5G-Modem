@@ -26,6 +26,6 @@ sh-4.4#
 
 ```
 cat <<'EOF' >> /mnt/data/usb_up.sh
-dropbear
+/mnt/data/bin/dropbearmulti dropbear -r /mnt/data/dropbear_host_key -p 192.168.1.1:22
 EOF
 ```
